@@ -1,0 +1,214 @@
+# Personal Cloud Docker Compose Stack
+# Deploy with: docker compose up -d
+# Customize: Change TZ, passwords, and volumes before deploying
+
+version: "3.9"
+
+services:
+  # === Reverse Proxy ===
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - cloud
+
+  # === Container Management ===
+  portainer:
+    image: portainer/portainer-ce:alpine
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      - cloud
+
+  # === DNS Ad Blocking ===
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "3000:3000"
+    volumes:
+      - adguard_work:/opt/adguardhome/work
+      - adguard_conf:/opt/adguardhome/conf
+    networks:
+      - cloud
+
+  # === File Sync & Cloud ===
+  nextcloud:
+    image: nextcloud:apache
+    container_name: nextcloud
+    restart: unless-stopped
+    depends_on:
+      - nextcloud_db
+    environment:
+      MYSQL_HOST: nextcloud_db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NEXTCLOUD_DB_PASSWORD:-changeme}
+    volumes:
+      - nextcloud_data:/var/www/html
+    networks:
+      - cloud
+
+  nextcloud_db:
+    image: mariadb:10.6
+    container_name: nextcloud_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme_root}
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NEXTCLOUD_DB_PASSWORD:-changeme}
+    volumes:
+      - nextcloud_db_data:/var/lib/mysql
+    networks:
+      - cloud
+
+  # === Password Manager ===
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.yourdomain.local"
+      SIGNUPS_ALLOWED: "false"
+      INVITATIONS_ALLOWED: "false"
+    volumes:
+      - vaultwarden_data:/data
+    networks:
+      - cloud
+
+  # === Media Streaming ===
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    volumes:
+      - jellyfin_config:/config
+      - jellyfin_cache:/cache
+      - ${MEDIA_DIR:-/mnt/media}:/media
+    networks:
+      - cloud
+
+  # === Audiobook Server ===
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audiobookshelf
+    restart: unless-stopped
+    ports:
+      - "13378:13378"
+    volumes:
+      - audiobookshelf_config:/config
+      - audiobookshelf_metadata:/metadata
+      - ${AUDIOBOOKS_DIR:-/mnt/audiobooks}:/audiobooks
+    networks:
+      - cloud
+
+  # === Development ===
+  code-server:
+    image: codercom/code-server:latest
+    container_name: code-server
+    restart: unless-stopped
+    environment:
+      PASSWORD: ${CODE_SERVER_PASSWORD:-changeme}
+    ports:
+      - "8443:8443"
+    volumes:
+      - code_server_data:/home/coder
+      - ${PROJECTS_DIR:-/home/user/projects}:/home/coder/projects
+    networks:
+      - cloud
+
+  # === Git Server ===
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+    ports:
+      - "3000:3000"
+      - "2222:22"
+    volumes:
+      - gitea_data:/data
+    networks:
+      - cloud
+
+  # === Home Automation ===
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    volumes:
+      - homeassistant_config:/config
+      - /etc/localtime:/etc/localtime:ro
+    network_mode: host
+
+  # === Monitoring ===
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks:
+      - cloud
+
+  # === Search Engine ===
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+    volumes:
+      - searxng_data:/etc/searxng
+    networks:
+      - cloud
+
+# === Volumes ===
+volumes:
+  caddy_data:
+  caddy_config:
+  portainer_data:
+  adguard_work:
+  adguard_conf:
+  nextcloud_data:
+  nextcloud_db_data:
+  vaultwarden_data:
+  jellyfin_config:
+  jellyfin_cache:
+  audiobookshelf_config:
+  audiobookshelf_metadata:
+  code_server_data:
+  gitea_data:
+  homeassistant_config:
+  uptime_kuma_data:
+  searxng_data:
+
+# === Networks ===
+networks:
+  cloud:
+    driver: bridge

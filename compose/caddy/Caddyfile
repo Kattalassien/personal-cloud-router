@@ -1,0 +1,62 @@
+# Caddyfile - Reverse Proxy Configuration
+# Replace yourdomain.local with your actual domain or local hostname
+# Caddy automatically obtains Let's Encrypt certificates for real domains
+
+# --- Example domain configs (uncomment and customize) ---
+
+# Nextcloud
+# nextcloud.yourdomain.com {
+#     reverse_proxy nextcloud:80
+# }
+
+# Jellyfin
+# jellyfin.yourdomain.com {
+#     reverse_proxy jellyfin:8096
+# }
+
+# Vaultwarden
+# vault.yourdomain.com {
+#     reverse_proxy vaultwarden:80
+# }
+
+# Portainer
+# portainer.yourdomain.com {
+#     reverse_proxy portainer:9443 {
+#         transport http {
+#             tls_insecure_skip_verify
+#         }
+#     }
+# }
+
+# Code Server
+# code.yourdomain.com {
+#     reverse_proxy code-server:8443
+# }
+
+# Gitea
+# git.yourdomain.com {
+#     reverse_proxy gitea:3000
+# }
+
+# Uptime Kuma
+# status.yourdomain.com {
+#     reverse_proxy uptime-kuma:3001
+# }
+
+# SearXNG
+# search.yourdomain.com {
+#     reverse_proxy searxng:8080
+# }
+
+# Home Assistant
+# home.yourdomain.com {
+#     reverse_proxy homeassistant:8123
+# }
+
+# --- Local network (no HTTPS, internal only) ---
+# Access services via http://<server-ip>:<port> on local network
+
+# --- Default catch-all ---
+:80 {
+    respond "Personal Cloud - see docs for service list"
+}
