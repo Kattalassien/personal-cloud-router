@@ -77,7 +77,7 @@ All services run in Docker containers managed by Docker Compose.
 | Service | Purpose | Port | Notes |
 |---|---|---|---|
 | **code-server** | VS Code in browser | 8443 | Code from any device |
-| **Gitea** | Self-hosted Git | 3000 | Lightweight GitHub alternative |
+| **Gitea** | Self-hosted Git | 3002 | Lightweight GitHub alternative |
 | **Home Assistant** | Smart home automation | 8123 | Local IoT control |
 
 ### Monitoring

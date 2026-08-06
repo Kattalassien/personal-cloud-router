@@ -129,7 +129,7 @@ services:
     environment:
       PASSWORD: ${CODE_SERVER_PASSWORD:-changeme}
     ports:
-      - "8443:8443"
+      - "8443:8080"
     volumes:
       - code_server_data:/home/coder
       - ${PROJECTS_DIR:-/home/user/projects}:/home/coder/projects
@@ -145,7 +145,7 @@ services:
       USER_UID: "1000"
       USER_GID: "1000"
     ports:
-      - "3000:3000"
+      - "3002:3000"
       - "2222:22"
     volumes:
       - gitea_data:/data
@@ -157,8 +157,6 @@ services:
     image: ghcr.io/home-assistant/home-assistant:stable
     container_name: homeassistant
     restart: unless-stopped
-    ports:
-      - "8123:8123"
     volumes:
       - homeassistant_config:/config
       - /etc/localtime:/etc/localtime:ro

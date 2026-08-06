@@ -28,9 +28,9 @@
 #     }
 # }
 
-# Code Server
+# code-server listens internally on 8080
 # code.yourdomain.com {
-#     reverse_proxy code-server:8443
+#     reverse_proxy code-server:8080
 # }
 
 # Gitea
