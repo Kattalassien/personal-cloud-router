@@ -1,0 +1,72 @@
+# Caddyfile.cloudflare.example — Private LAN & VPN Wildcard TLS via Cloudflare DNS-01
+#
+# Copy to compose/caddy/Caddyfile.cloudflare, replace home.example.com (or set
+# CLOUDFLARE_DOMAIN and CLOUDFLARE_API_TOKEN in compose/.env), and enable the
+# optional caddy override in compose/docker-compose.cloudflare.yml.
+#
+# Zero open WAN ports required: Caddy proves domain ownership via Cloudflare DNS TXT
+# records, while local DNS (AdGuard Home / Unbound) resolves *.home.example.com to
+# your server's private LAN or WireGuard/Tailscale IP.
+
+(cloudflare_tls) {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+}
+
+# Wildcard certificate covering private subdomains (single Let's Encrypt cert)
+*.{$CLOUDFLARE_DOMAIN:home.example.com} {
+	import cloudflare_tls
+
+	@vault host vault.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @vault {
+		reverse_proxy vaultwarden:80
+	}
+
+	@cloud host cloud.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @cloud {
+		reverse_proxy nextcloud:80
+	}
+
+	@git host git.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @git {
+		reverse_proxy gitea:3000
+	}
+
+	@status host status.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @status {
+		reverse_proxy uptime-kuma:3001
+	}
+
+	@code host code.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @code {
+		reverse_proxy code-server:8080
+	}
+
+	@search host search.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @search {
+		reverse_proxy searxng:8080
+	}
+
+	# Home Assistant uses network_mode: host (requires host.docker.internal:host-gateway on caddy)
+	@ha host ha.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @ha {
+		reverse_proxy host.docker.internal:8123
+	}
+
+	# Keep bulk video streaming (Jellyfin) on private LAN / WireGuard / Tailscale,
+	# NOT proxied through Cloudflare Tunnel (see docs/07-cloudflare-zero-trust.md).
+	@media host jellyfin.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @media {
+		reverse_proxy jellyfin:8096
+	}
+
+	@books host books.{$CLOUDFLARE_DOMAIN:home.example.com}
+	handle @books {
+		reverse_proxy audiobookshelf:13378
+	}
+
+	handle {
+		respond "Unknown service hostname" 404
+	}
+}

@@ -1,0 +1,12 @@
+# Multi-stage Caddy build with the Cloudflare DNS-01 ACME plugin
+# Enables valid Let's Encrypt wildcard certificates for private LAN / WireGuard / Tailscale
+# hostnames without exposing ports 80 or 443 to the public internet.
+
+FROM caddy:2-builder AS builder
+
+RUN xcaddy build \
+    --with github.com/caddy-dns/cloudflare
+
+FROM caddy:2-alpine
+
+COPY --from=builder /usr/bin/caddy /usr/bin/caddy
