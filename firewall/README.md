@@ -8,7 +8,7 @@
    - Download ISO from https://opnsense.org/
    - Flash to USB: `dd if=OPNsense.iso of=/dev/sdX bs=4M` (Linux) or use balenaEtcher
    - Boot from USB, install to disk
-   - Assign WAN (to Spectrum modem) and LAN (to switch/TP-Link) interfaces
+   - Assign WAN (to ISP modem) and LAN (to switch/access point) interfaces
 
 2. **Basic Firewall Rules (LAN)**
    ```
@@ -65,8 +65,8 @@ For lower gaming latency:
 ```
 # Firewall > Traffic Shaper > SQM
 Interface: WAN
-Download: <your Spectrum speed in Kbps>
-Upload: <your Spectrum upload in Kbps>
+Download: <your ISP download speed in Kbps>
+Upload: <your ISP upload speed in Kbps>
 Queue Discipline: CAKE
 ```
 

@@ -1,74 +1,74 @@
 # Network Topologies
 
-Three approaches to integrate your personal cloud/router with your Spectrum internet setup.
+Three approaches to integrate your personal cloud/router with your ISP internet setup.
 
-## Current Setup
+## Typical ISP Setup
 
 ```
-[Spectrum Modem] → [Spectrum Router/WiFi] → [Your Devices]
-                     $10/month rental fee
+[ISP Modem] → [ISP Router/WiFi] → [Your Devices]
+                 (often carries a monthly rental fee)
 ```
 
 ## Option A: Full Replace (Recommended)
 
-Replace Spectrum's router entirely with your own hardware.
+Replace your ISP's router entirely with your own hardware.
 
 ```
-[Spectrum Modem] → [Your Mini PC (OPNsense)] → [TP-Link Archer A8 (AP Mode)] → [Your Devices]
-                     ↓                          ↓
-                     AdGuard Home               WiFi for phones/laptops
-                     WireGuard VPN              (no routing, just WiFi)
-                     Docker Cloud Services
+[ISP Modem] → [Your Mini PC (OPNsense)] → [Wi-Fi Router (AP Mode)] → [Your Devices]
+                 ↓                          ↓
+                 AdGuard Home               WiFi for phones/laptops
+                 WireGuard VPN              (no routing, just WiFi)
+                 Docker Cloud Services
 ```
 
 **Pros:**
-- Save $10/month by returning Spectrum router
+- Save on monthly equipment fees by returning your ISP rental router (if applicable)
 - Full control over firewall, DNS, routing
 - SQM/bufferbloat management for lower gaming latency
-- No Spectrum data collection through their router
+- No ISP telemetry or management through a provider-controlled router
 
 **Cons:**
-- You own the support (no calling Spectrum for router issues)
+- You own the support (your ISP will only troubleshoot up to the modem)
 - Need to configure VLANs if you want guest network isolation
 - Hardware must be reliable (no single point of failure)
 
 **Requirements:**
 - Mini PC with at least 2 NICs (or 1 NIC + USB Ethernet)
 - OPNsense or pfSense installed on the mini PC
-- TP-Link Archer A8 switched to "Access Point Mode"
+- Existing Wi-Fi router switched to "Access Point Mode" (or a dedicated AP)
 
 **Setup Steps:**
-1. Call Spectrum (1-855-707-7328) to have them put the modem in bridge mode
+1. Put your ISP modem/gateway into bridge mode (via its web UI or by contacting ISP support)
 2. Install OPNsense on your mini PC
-3. Configure WAN port to Spectrum modem, LAN port to TP-Link
-4. Set TP-Link Archer A8 to Access Point mode (disable DHCP, set static IP)
-5. Connect TP-Link LAN port to mini PC LAN port
+3. Configure WAN port to ISP modem, LAN port to your switch/access point
+4. Set your Wi-Fi router to Access Point mode (disable DHCP, set static LAN IP)
+5. Connect the AP's LAN port to the mini PC's LAN port
 
 ---
 
-## Option B: Add-On (Keep Spectrum Router)
+## Option B: Add-On (Keep ISP Router)
 
-Add your cloud server behind the existing Spectrum router. Use it for cloud services and a secondary network.
+Add your cloud server behind the existing ISP router. Use it for cloud services and a secondary network.
 
 ```
-[Spectrum Modem] → [Spectrum Router] → [Your Mini PC (Docker Cloud)] → [Your Devices]
-                                   ↓            ↓
-                                   WiFi        AdGuard Home (DNS)
-                                              WireGuard VPN
-                                              Jellyfin, Nextcloud, etc.
+[ISP Modem] → [ISP Router] → [Your Mini PC (Docker Cloud)] → [Your Devices]
+                     ↓            ↓
+                     WiFi        AdGuard Home (DNS)
+                                 WireGuard VPN
+                                 Jellyfin, Nextcloud, etc.
 ```
 
 **Pros:**
-- Zero network disruption — Spectrum router stays as-is
+- Zero network disruption — ISP router stays as-is
 - Easier to set up (no router configuration needed)
-- Can still use Spectrum's WiFi as primary
+- Can still use your ISP router's WiFi as primary
 - Good for testing before going to Option A
 
 **Cons:**
-- Still paying $10/month for Spectrum WiFi
-- Double NAT if you run services (port forwarding needed)
+- Continues any monthly ISP Wi-Fi/router rental fee
+- Double NAT if you run services (port forwarding or a tunnel is needed)
 - No SQM/bufferbloat management
-- Spectrum router still controls your traffic
+- ISP router still controls your primary routing
 
 **When to use:**
 - You're testing the waters before committing
@@ -79,17 +79,16 @@ Add your cloud server behind the existing Spectrum router. Use it for cloud serv
 
 ## Option C: Bypass (Modem → Switch → Multiple Devices)
 
-Put the modem in bridge mode and use a managed switch to connect multiple independent devices.
+Put the modem in bridge mode and use a managed switch to separate routing and cloud workloads.
 
 ```
-[Spectrum Modem (Bridge)] → [Managed Switch] → [Mini PC (OPNsense)]
-                                              → [Mini PC (Docker Cloud)]
-                                              → [TP-Link Archer A8 (AP Mode)]
+[ISP Modem (Bridge)] → [Mini PC (OPNsense)] → [Managed Switch] → [Mini PC (Docker Cloud)]
+                                                                → [Wi-Fi Router (AP Mode)]
 ```
 
 **Pros:**
 - Separate router and cloud hardware (no single point of failure)
-- Can reboot/reconfigure router without losing cloud services
+- Can reboot/reconfigure cloud server without dropping internet access
 - Clean separation of concerns
 - Best for homelab growth
 
@@ -97,7 +96,7 @@ Put the modem in bridge mode and use a managed switch to connect multiple indepe
 - Need a managed switch ($20-40 extra)
 - Need 2+ devices (higher total cost)
 - More cables and power usage
-- Spectrum may only give 1 public IP (need router before switch)
+- Most residential ISPs issue only 1 public IP (keep the router between modem and switch)
 
 **When to use:**
 - You've outgrown a single device
@@ -108,17 +107,16 @@ Put the modem in bridge mode and use a managed switch to connect multiple indepe
 
 ## Recommended Path
 
-1. **Start with Option B** — Set up your mini PC behind the Spectrum router. Get Docker cloud services running. Test AdGuard Home and WireGuard.
-2. **Move to Option A** — Once comfortable, switch to full replace. Call Spectrum to bridge the modem, install OPNsense, switch TP-Link to AP mode, return Spectrum router for $10/month savings.
+1. **Start with Option B** — Set up your mini PC behind your ISP router. Get Docker cloud services running. Test AdGuard Home and WireGuard.
+2. **Move to Option A** — Once comfortable, switch to full replace. Put the ISP modem into bridge mode, install OPNsense, switch your Wi-Fi router to AP mode, and return any rented ISP router.
 3. **Grow to Option C** — If you add more services later, split router and cloud onto separate hardware.
 
-## Spectrum Modem Bridge Mode
+## ISP Modem Bridge Mode
 
-To use Option A or C, you need Spectrum to put your modem in bridge mode:
+To use Option A or C cleanly, switch your ISP modem/gateway to bridge mode (or IP passthrough):
 
-- Call: 1-855-707-7328 (Customer Solutions)
-- Request: "Bridge mode on my modem, I'm using my own router"
-- They may need to push a config change remotely
-- Some Spectrum modems let you do this in the modem's web UI (192.168.0.1 or 192.168.1.1)
+- Check your modem/gateway web UI first (commonly `192.168.0.1`, `192.168.1.1`, or `192.168.100.1`)
+- If bridge mode is locked, contact your ISP support and request bridge mode / IP passthrough for your own router
+- Some standalone modems are already bridge-only and require only a reboot when connecting a new router MAC address
 
-If they won't bridge it, you can still use Option A with the modem in router mode and your OPNsense WAN port set to DHCP — you'll have double NAT but it still works for most things.
+If your ISP gateway cannot be bridged, you can still use Option A with the OPNsense WAN port set to DHCP — you will have double NAT, though outbound tunnels (WireGuard/Tailscale) still work reliably.

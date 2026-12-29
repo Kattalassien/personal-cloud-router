@@ -22,7 +22,7 @@ Having a personal cloud server you can SSH into transforms what you can do from 
 
 8. **Media Automation (Sonarr/Radarr)** — Automatically grab new episodes and movies as they release. Manage your media library with metadata, posters, and subtitles.
 
-9. **Self-Hosted Audiobook Server** — Audiobookshelf for your horror/splatterpunk audiobook collection with apps for iOS/Android, sync playback position across devices.
+9. **Self-Hosted Audiobook Server** — Audiobookshelf for your audiobook and podcast collection with apps for iOS/Android, syncing playback position across devices.
 
 ## Productivity & Files
 
@@ -30,7 +30,7 @@ Having a personal cloud server you can SSH into transforms what you can do from 
 
 11. **Password Manager (Vaultwarden)** — Self-hosted Bitwarden-compatible password vault. Premium features (TOTP, file attachments, secure send) for free. Sync across all devices.
 
-12. **Self-Hosted Notes & Wiki** — BookStack, Outline, or Obsidian Sync for your knowledge base. You already use Obsidian — host it with sync.
+12. **Self-Hosted Notes & Wiki** — BookStack, Outline, or self-hosted Markdown sync for your knowledge base (pairs well with Obsidian or other Markdown editors).
 
 13. **Code Server (VS Code in Browser)** — Full VS Code accessible from any browser. Code from your iPad, phone, or any device with a browser. Your dev environment is always available.
 
@@ -40,13 +40,13 @@ Having a personal cloud server you can SSH into transforms what you can do from 
 
 15. **CI/CD Runner (GitHub Actions/Gitea)** — Run your own GitHub Actions runners or self-hosted Gitea with CI. Build, test, and deploy your code from your own hardware.
 
-16. **API Gateway & Reverse Proxy** — Caddy or Traefik with automatic HTTPS (Let's Encrypt). Expose multiple services on one domain with SSL. You already use Caddy — extend it to your home lab.
+16. **API Gateway & Reverse Proxy** — Caddy or Traefik with automatic HTTPS (Let's Encrypt). Expose multiple services on one domain with SSL using the Caddy config included in this stack.
 
 17. **Home Automation (Home Assistant)** — Control smart lights, sensors, and IoT devices locally without cloud dependency. Automate routines, create dashboards, integrate with everything.
 
 ## Utility & Fun
 
-18. **Personal Search Engine** — SearXNG aggregates results from multiple search engines with no tracking. Use it as your default search. You already explored this for your AI sovereignty stack.
+18. **Personal Search Engine** — SearXNG aggregates results from multiple search engines with no tracking. Included in the starter stack for private web search.
 
 19. **Game Server Hosting** — Run dedicated servers for Minecraft, Terraria, Factorio, or Valheim. Your friends connect and you control the mods and settings.
 
@@ -54,4 +54,4 @@ Having a personal cloud server you can SSH into transforms what you can do from 
 
 ---
 
-**Bonus:** Every service above runs on Docker and can be deployed with a single `docker-compose up -d`. See [`compose/docker-compose.yml`](../compose/docker-compose.yml) for starter configs.
+**Bonus:** Every service above runs on Docker and can be deployed with a single `docker compose up -d`. See [`compose/docker-compose.yml`](../compose/docker-compose.yml) for starter configs.

@@ -48,9 +48,9 @@
 #     reverse_proxy searxng:8080
 # }
 
-# Home Assistant
+# Home Assistant (runs with network_mode: host; reachable via host-gateway extra_hosts)
 # home.yourdomain.com {
-#     reverse_proxy homeassistant:8123
+#     reverse_proxy host.docker.internal:8123
 # }
 
 # --- Local network (no HTTPS, internal only) ---

@@ -59,10 +59,3 @@ All sources referenced in this repo, with URLs and why each matters.
 | OPNsense vs pfSense (DIY Media Server) | https://diymediaserver.com/post/2026/opnsense-vs-pfsense-homelab-2026/ | 2026 decision guide for homelabs |
 | OPNsense vs pfSense (akschaefer.com) | https://akschaefer.com/opnsense-vs-pfsense/ | Feature comparison table |
 | YouTube: pfSense vs OPNsense 2026 | https://www.youtube.com/watch?v=KXAcmcydq2I | Video breakdown for beginners |
-
-## User Context (from Prior Sessions)
-
-| Source | URL | Why It Matters |
-|---|---|---|
-| Spectrum Bill Reduction Strategy | Memory session (2026-07-20) | $89.99/month bill, $10 WiFi fee removable, promo expires June 2027 |
-| AI Sovereignty Stack | Memory session (2026-02-02) | User's interest in self-hosted AI, Docker, Caddy, BYOK architecture |
