@@ -5,17 +5,17 @@
 - [ ] Choose network topology in [02-network-topologies.md](02-network-topologies.md)
 - [ ] Set budget and order hardware
 - [ ] Download OPNsense ISO and Docker images
-- [ ] Back up current network config (TP-Link settings, passwords)
+- [ ] Back up current network config (existing router settings, passwords)
 
 ## Phase 1: Basic Router (Week 2)
 - [ ] Receive hardware
 - [ ] Install OPNsense
-- [ ] Configure WAN (Spectrum modem) and LAN
+- [ ] Configure WAN (ISP modem) and LAN
 - [ ] Set up DHCP server
-- [ ] Switch TP-Link Archer A8 to Access Point mode
-- [ ] Call Spectrum (1-855-707-7328) to bridge modem
+- [ ] Switch existing Wi-Fi router to Access Point mode (or connect dedicated AP)
+- [ ] Put ISP modem/gateway into bridge mode (via modem UI or ISP support)
 - [ ] Verify internet works through new setup
-- [ ] Return Spectrum router ($10/month savings)
+- [ ] Return ISP rental router (if applicable, to stop monthly rental fees)
 - [ ] Configure SSH access to OPNsense
 
 ## Phase 2: Network Hardening (Week 3)
@@ -66,7 +66,7 @@
 
 | Phase | Est. Cost | Savings |
 |---|---|---|
-| Phase 0-1 | $0-150 (hardware) | -$10/mo (return Spectrum router) |
+| Phase 0-1 | $0-150 (hardware) | -$10/mo typical (return ISP rental router) |
 | Phase 2 | $0 (software only) | - |
 | Phase 3 | $0-20 (USB drive for backup) | - |
 | Phase 4 | $0-50 (storage upgrade) | - |
@@ -79,7 +79,7 @@
 
 | Item | Monthly Savings |
 |---|---|
-| Spectrum WiFi fee removed | $10/mo |
+| ISP router/Wi-Fi rental fee removed (typical) | $5-15/mo |
 | Google Drive (if replaced by Nextcloud) | $2-10/mo |
 | Password manager (if replaced by Vaultwarden) | $0.50-3/mo |
 | Plex Pass (if replaced by Jellyfin) | $5/mo |

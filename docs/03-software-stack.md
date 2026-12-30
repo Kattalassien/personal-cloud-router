@@ -109,7 +109,7 @@ All services run in Docker containers managed by Docker Compose.
 ## Installation Order
 
 1. Install OPNsense on hardware
-2. Configure WAN (Spectrum modem) and LAN
+2. Configure WAN (ISP modem) and LAN
 3. Install AdGuard Home plugin
 4. Configure WireGuard VPN
 5. Enable SQM for bufferbloat management

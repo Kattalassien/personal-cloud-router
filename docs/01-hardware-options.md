@@ -15,7 +15,7 @@ Five approaches to build your personal cloud + router/firewall, ranked from chea
 | USB flash drive (8GB+) | For OPNsense install | $5-8 |
 | **Total** | | **$0-25** |
 
-**How it works:** Install OPNsense or IPFire on the laptop. Built-in Ethernet = WAN (to Spectrum modem), USB Ethernet = LAN (to TP-Link AP). Laptop Wi-Fi card can act as a secondary AP.
+**How it works:** Install OPNsense or IPFire on the laptop. Built-in Ethernet = WAN (to your ISP modem), USB Ethernet = LAN (to your Wi-Fi access point). Laptop Wi-Fi card can act as a secondary AP.
 
 **Pros:**
 - Cheapest option — essentially free if you have a laptop
@@ -145,7 +145,7 @@ Five approaches to build your personal cloud + router/firewall, ranked from chea
 - **Qotom** — Established brand, available on Amazon and AliExpress
 - **TexHoo** — Budget option, N100/N95 dual LAN
 
-### Higher-End Options (from user's screenshots)
+### Higher-End Options
 
 | Product | CPU | Price | Source |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Five approaches to build your personal cloud + router/firewall, ranked from chea
 | OpenClaw Mini PC | Intel Ultra9-285H | ~$334-530 | AliExpress |
 | Huawei Taishan 200/2280 | 32/48/64 core (ARM Kunpeng) | ~$324 | AliExpress |
 
-**Note on the OpenClaw i7-1365U at $174:** This is a good deal for the CPU power, but verify it has dual NICs — the screenshots show USB-C and OCuLink ports but it's unclear if it has 2x Ethernet. If it only has 1 NIC, you'd need a USB Ethernet adapter (~$15) which adds complexity.
+**Note on the OpenClaw i7-1365U at $174:** This is a good deal for the CPU power, but verify it has dual NICs — product listings often show USB-C and OCuLink ports where it's unclear if the chassis includes 2x Ethernet. If it only has 1 NIC, you'd need a USB Ethernet adapter (~$15) which adds complexity.
 
 **Note on the Huawei Taishan 200:** This is an enterprise rack server (2U). It's ARM-based (Kunpeng processor) and designed for data center use. It would be extremely loud and power-hungry for an apartment. Not recommended unless you have a garage/closet rack and don't mind 200W+ idle power draw.
 
@@ -187,7 +187,7 @@ Five approaches to build your personal cloud + router/firewall, ranked from chea
 | Rail kit (if rack mounting) | | $20-40 |
 | **Total** | | **$100-500+** |
 
-**The Huawei Taishan 200 you found (~$324):** This is a 2U ARM server with 32-64 cores. It's designed for data centers, not apartments. Extremely powerful but ARM-based (less Docker image compatibility) and likely very loud. Overkill for a home router + cloud unless you're running many VMs.
+**Note on used ARM rack servers (e.g., Huawei Taishan 200, ~$324):** This is a 2U ARM server with 32-64 cores. It's designed for data centers, not apartments. Extremely powerful but ARM-based (less Docker image compatibility) and likely very loud. Overkill for a home router + cloud unless you're running many VMs.
 
 **Pros:**
 - Massive CPU and RAM (overkill in the best way)
@@ -233,7 +233,7 @@ Both give you:
 **Build 3 wins on price** if you find a good deal on eBay.
 **Build 4 wins on convenience** — brand new, dual 2.5GbE, often includes RAM/SSD.
 
-Either way, pair it with your existing TP-Link Archer A8 in AP mode for WiFi, and you've replaced your Spectrum router ($10/month savings) with a far more powerful setup.
+Either way, pair it with an existing Wi-Fi router in AP mode (or a dedicated access point), and you've replaced your ISP rental router with a far more capable setup.
 
 ## About Custom PCBs
 

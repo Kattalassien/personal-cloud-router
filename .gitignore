@@ -1,0 +1,8 @@
+# Never commit local environment files or TLS keys
+.env
+.env.*
+compose/.env
+compose/.env.*
+!*.example
+*.pem
+*.key

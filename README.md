@@ -12,15 +12,15 @@ A budget-friendly, self-hosted personal cloud and network gateway built on open-
 
 ## Recommended Build (v1)
 
-**Used Mini PC with dual Intel NICs + TP-Link Archer A8 as Access Point**
+**Used Mini PC with dual Intel NICs + Existing Wi-Fi Router in Access Point Mode**
 
 - **Router/Firewall:** OPNsense on a used mini PC (Lenovo/HP/Dell) with dual Gigabit Intel NICs
-- **Access Point:** Your existing TP-Link Archer A8 (AC1900) in AP mode
+- **Access Point:** Your existing consumer Wi-Fi router configured in Access Point (AP) mode
 - **Adblock:** AdGuard Home (runs on OPNsense or separate container)
 - **VPN:** WireGuard (built into OPNsense) or Tailscale for mesh
 - **Cloud Services:** Docker Compose stack (Nextcloud, Jellyfin, Vaultwarden, etc.)
 
-This gives you the cleanest path to replace Spectrum's $10/month WiFi fee, better network control, and a full personal cloud — all for ~$80-150 in hardware.
+This gives you the cleanest path to replace an ISP rental router's monthly Wi-Fi fee, gain full network control, and run a personal cloud — all for ~$80-150 in hardware.
 
 ## Repo Structure
 
@@ -35,7 +35,10 @@ personal-cloud-router/
 │   ├── 05-source-map.md         # All sources with URLs and relevance
 │   └── 06-personal-cloud-features.md  # 20 cool things you can do
 ├── compose/
-│   └── docker-compose.yml       # Starter Docker Compose for cloud apps
+│   ├── .env.example             # Environment variable template (copy to .env)
+│   ├── docker-compose.yml       # Starter Docker Compose for cloud apps
+│   └── caddy/
+│       └── Caddyfile            # Reverse proxy configuration template
 ├── firewall/
 │   └── README.md                # OPNsense/OpenWrt rule templates
 ├── scripts/
@@ -48,14 +51,6 @@ personal-cloud-router/
         ├── security.md
         └── apps.md
 ```
-
-## Context
-
-- **User:** Preston McGee — Software Engineer in Altamonte Springs, FL
-- **ISP:** Spectrum Internet ($89.99/month, promo expires June 2027)
-- **Current Router:** TP-Link Archer A8 (AC1900 MU-MIMO)
-- **Goal:** Replace Spectrum WiFi ($10/mo savings), better network control, personal cloud with SSH access
-- **Budget:** Maximum value for minimum spend
 
 ## License
 
