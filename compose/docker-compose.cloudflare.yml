@@ -1,0 +1,39 @@
+# Optional Cloudflare Zero-Trust Overlay
+# Usage (Tunnel only — zero open WAN ports):
+#   cp compose/.env.cloudflare.example compose/.env.cloudflare
+#   # Add CLOUDFLARE_TUNNEL_TOKEN in compose/.env (or pass --env-file compose/.env.cloudflare)
+#   docker compose -f compose/docker-compose.yml -f compose/docker-compose.cloudflare.yml --profile cloudflare up -d
+#
+# See docs/07-cloudflare-zero-trust.md for Cloudflare Access policies,
+# Caddy DNS-01 private LAN TLS, and media streaming (Jellyfin) ToS guidance.
+
+services:
+  # === Cloudflare Zero-Trust Tunnel ===
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    profiles:
+      - cloudflare
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    networks:
+      - cloud
+
+  # === Optional: Caddy with Cloudflare DNS-01 ACME Plugin ===
+  # Uncomment this block (and set CLOUDFLARE_API_TOKEN + CLOUDFLARE_DOMAIN in .env)
+  # to obtain valid Let's Encrypt wildcard certificates for private LAN / VPN services
+  # without opening ports 80 or 443 to the internet.
+  #
+  # caddy:
+  #   build:
+  #     context: ./caddy
+  #     dockerfile: Dockerfile.cloudflare
+  #   environment:
+  #     CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in .env}
+  #     CLOUDFLARE_DOMAIN: ${CLOUDFLARE_DOMAIN:-home.example.com}
+  #   volumes:
+  #     - ./caddy/Caddyfile.cloudflare:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config

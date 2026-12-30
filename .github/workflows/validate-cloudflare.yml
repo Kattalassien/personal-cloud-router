@@ -1,0 +1,75 @@
+name: Validate Cloudflare Overlay
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-cloudflare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Cloudflare overlay has no deprecated version key
+        run: |
+          if grep -Eq '^[[:space:]]*version:' compose/docker-compose.cloudflare.yml; then
+            echo "Deprecated top-level version key found in compose/docker-compose.cloudflare.yml"
+            exit 1
+          fi
+
+      - name: Validate Compose overlay with cloudflare profile
+        env:
+          CLOUDFLARE_TUNNEL_TOKEN: dummy_test_token
+        run: |
+          set -euo pipefail
+          docker compose \
+            -f compose/docker-compose.yml \
+            -f compose/docker-compose.cloudflare.yml \
+            --profile cloudflare \
+            config --quiet
+          docker compose \
+            -f compose/docker-compose.yml \
+            -f compose/docker-compose.cloudflare.yml \
+            --profile cloudflare \
+            config --services | grep -Fxq "cloudflared"
+
+      - name: Verify fail-closed behavior when CLOUDFLARE_TUNNEL_TOKEN is unset
+        run: |
+          set -euo pipefail
+          if env -u CLOUDFLARE_TUNNEL_TOKEN docker compose \
+            -f compose/docker-compose.yml \
+            -f compose/docker-compose.cloudflare.yml \
+            --profile cloudflare \
+            config --quiet 2>/dev/null; then
+            echo "Expected docker compose config to fail when CLOUDFLARE_TUNNEL_TOKEN is unset"
+            exit 1
+          fi
+          echo "Verified fail-closed error when CLOUDFLARE_TUNNEL_TOKEN is unset."
+
+      - name: Verify multi-stage Caddy Cloudflare DNS Dockerfile
+        run: |
+          set -euo pipefail
+          grep -Fq "FROM caddy:2-builder AS builder" compose/caddy/Dockerfile.cloudflare
+          grep -Fq "github.com/caddy-dns/cloudflare" compose/caddy/Dockerfile.cloudflare
+          grep -Fq "FROM caddy:2-alpine" compose/caddy/Dockerfile.cloudflare
+          grep -Fq "COPY --from=builder /usr/bin/caddy /usr/bin/caddy" compose/caddy/Dockerfile.cloudflare
+
+      - name: Check Cloudflare files for accidental committed secrets
+        run: |
+          set -euo pipefail
+          env_files=$(git ls-files | grep -E '(^|/)\.env(\.[^/]+)?$' | grep -vE '\.example$' || true)
+          if [ -n "$env_files" ]; then
+            echo "Tracked non-example .env file detected:"
+            echo "$env_files"
+            exit 1
+          fi
+          secret_pattern='(-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,})'
+          if git grep -nE "$secret_pattern" -- compose/docker-compose.cloudflare.yml compose/caddy/Dockerfile.cloudflare compose/caddy/Caddyfile.cloudflare.example compose/.env.cloudflare.example docs/07-cloudflare-zero-trust.md; then
+            echo "Potential secret detected in Cloudflare files."
+            exit 1
+          fi
